@@ -1,0 +1,7 @@
+favorite_foods = ["Sushi", "Ramen", "Pho"]
+print(favorite_foods)
+choice = int(input("Enter a number (1-3) to select your favorite food: "))
+if choice == 1 or choice == 2 or choice ==3:
+    print(f"You selected: {favorite_foods[choice - 1]}")
+else:
+    print("Invalid choice.")
