@@ -1,0 +1,9 @@
+import time
+exercise = input("What exercise are you completing? ")
+reps = int(input("Enter the amount of reps you want to complete: "))
+length = int(input("How long well each rep take (seconds)?: "))
+for rep in range(reps, 0, -1):
+    time.sleep(length)
+    print(rep)
+print("You finished!")
+print("{exercise}: {reps}")
