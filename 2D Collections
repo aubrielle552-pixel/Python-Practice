@@ -1,0 +1,66 @@
+# A 2D colelctino is a list where each element is another list.
+# Two numbers locate an item: grid[row][col] (row first, column second), starting from index 0.
+
+backpack = [
+    ["notebook", "pen", "eraser"], # row 0
+    ["charger", "cables", "adapter"], # row 1
+    ["snack", "bottle", "gum"], # row 2
+]
+backpack[0][1] # pen
+backpack[2][0] # snack
+
+# replace "gum" with mints:
+backpack[2][2] = "mints"
+
+# number of rows:
+print(len(backpack))
+# number of columns in row 0:
+print(len(backpack[0]))
+
+
+
+# Shortcut: [[0] * 4] * 3 makes 3 rows of 4 zeros fast.
+# Catch: all 3 rows share the same inner list, so changing one spot in a column changes that spot in every row.
+bad_grid = [[0] * 4] * 3
+
+# Safe way: use a loop so each row is its own spereate list (better when editing cells.)
+safe_grid = []
+for x in range(3): # 3 rows
+    safe_grid.append([0,0,0,0]) # 4 columns per row
+
+safe_grid[0][1] = 5 # only row 0, col 1 becomes 5
+print(safe_grid[0]) # [0, 5, 0, 0]
+print(safe_grid[1]) # [0, 0, 0, 0]
+
+
+
+# Looping throuh a grid (shelf example)
+# Outer loop goes down shelf by shelf: inner loop goes across each spot on that shelf.
+shelf = [
+    ["book",  "lamp",    "book"],
+    ["plant", "speaker", "mug"],
+    ["book",  "box",     "game"],
+]
+# Count how many books are on the shelf
+book_count = 0
+for row in shelf:
+    for spot in row:
+        if spot == "book":
+            book_count += 1
+print(book_count)
+
+# Personal Application:
+# goals completed or not example + days of the week
+# colums = days rows = task
+calander = [
+    [1, 0, 1, 0, 1, 1, 1], # gym
+    [1, 1, 1, 1, 1, 0, 1], # homework
+    [1, 0, 0, 0, 1, 0, 1], # full nights rest
+]
+completed_goal = 0
+for row in calander:
+    for day in row:
+        if day == 1:
+            completed_goal += 1
+completed_percentage = (completed_goal/21) * 100
+print(f"Total completed tasks: {completed_percentage:.2f}%")
